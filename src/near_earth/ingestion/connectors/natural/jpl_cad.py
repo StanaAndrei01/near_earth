@@ -40,8 +40,13 @@ def fetch_jpl_cad_data(api_url = DEFAULT_URL, params_api=DEFAULT_PARAMS, time_ou
         except requests.exceptions.Timeout:
             logging.error("Timeout error occurred while fetching data from JPL CAD API")
             return None
-        except requests.exceptions.HTTPError:
-            logging.error("An HTTP error occurred while fetching data from JPL CAD API")
+        except requests.exceptions.HTTPError as e:
+            logging.error(
+                "JPL HTTP error: status=%s, url=%s, response=%s",
+                response.status_code,
+                response.url,
+                response.text[:1000]
+            )
             return None
         except requests.exceptions.JSONDecodeError:
             logging.error("Error decoding JSON response from JPL CAD API")

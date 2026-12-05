@@ -1,47 +1,7 @@
-near_earth/
-│
-├── .git/
-├── pyproject.toml
-├── README.md
-│
-├── src/
-│   └── near_earth/
-│       ├── __init__.py
-│       └── ingestion/
-│           ├── __init__.py
-│           └── connectors/
-│               ├── __init__.py
-│               └── natural/
-│                   ├── __init__.py
-│                   ├── jpl_cad.py
-│                   ├── jpl_sbdb.py
-│                   ├── jpl_horizons.py
-│                   └── jpl_sentry.py
-│
-├── notebooks/
-│   ├── ingestion/
-│   │   ├── 01_cad_ingestion
-│   │   ├── 02_sbdb_ingestion
-│   │   ├── 03_horizons_ingestion
-│   │   └── 04_sentry_ingestion
-│   ├── transformations/
-│   └── quality/
-│
-└── tests/
-
-CAD = "https://ssd-api.jpl.nasa.gov/cad.api"
-
-SBDB = "https://ssd-api.jpl.nasa.gov/sbdb.api"
-
-HORIZONS = "https://ssd.jpl.nasa.gov/api/horizons.api"
-
-SENTRY = "https://ssd-api.jpl.nasa.gov/sentry.api"
-
-SBDB Query API
-
-https://ssd-api.jpl.nasa.gov/sbdb_query.api
-
-run the local tests using:
- PYTHONPATH=src python -m pytest -v tests/natural/test_jpl_cad.py
- or    python -m pytest -v      ,(dont dlete pytest.ini) in root dir
- 
+my first try at building a working data pipeline in databricks serverless used 2 api, might make it larger seems shallow didnt get to bringing value of the data i collect yet
+ https://ssd-api.jpl.nasa.gov/cad.api  (near earth objects)
+ https://ssd-api.jpl.nasa.gov/sbdb_query.api   (also including orbital elem and phisical characteristics)
+ wrote the scrips
+ tested locally with pytest, they kinda work
+ in data bricks i made the job that runs the notebooks that call the api every 10 days(as tasks), stores in bronze, silver(data_cleaning,type_conversion,validation and deduplication) then gold for dunno the reason yet some visualisation that i didnt get to yet, i also combined them in the second gold  cad left join sbdb so i dont lose from cad but i get the extra stuff for matching.
+ couldnt upload the job directly to github so i just copied the code and uploded the job as .yml file

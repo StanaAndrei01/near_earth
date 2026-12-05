@@ -1,12 +1,19 @@
 
 import requests
 import logging
+import time
 from typing import Any
 
 
 DEFAULT_URL: str = "https://ssd-api.jpl.nasa.gov/sbdb_query.api"
 
-DEFAULT_PAGE_SIZE: int = 100
+DEFAULT_PAGE_SIZE: int = 10000
+
+REQUEST_DELAY_SECONDS: int = 1
+
+USER_AGENT: str = (
+    "near-earth-intelligence/1.0 (contact: stanaandrei21@gmail.com)"
+)
 
 DEFAULT_FIELDS: list[str] = [
     "spkid",
@@ -49,6 +56,10 @@ def fetch_sbdb_query_data(
 
     local_params = params_api.copy()
 
+    headers = {
+        "User-Agent": USER_AGENT
+    }
+
     try:
         current_page = int(local_params.get("limit-from", 0))
         limit = int(local_params.get("limit", DEFAULT_PAGE_SIZE))
@@ -71,6 +82,7 @@ def fetch_sbdb_query_data(
             response = requests.get(
                 api_url,
                 params=local_params,
+                headers=headers,
                 timeout=time_out
             )
 
@@ -133,12 +145,10 @@ def fetch_sbdb_query_data(
 
         data = result.get("data")
 
-        # Validate data before attempting iteration
         if not isinstance(data, list):
             logging.error("Unexpected response: data is not a list")
             return None
 
-        # Validate every row against the API fields
         for row in data:
             if not isinstance(row, list) or len(row) != len(fields):
                 logging.error("Data row does not match API fields")
@@ -148,11 +158,13 @@ def fetch_sbdb_query_data(
 
         result_final.extend(data)
 
-        # Stop when the returned page contains fewer records
-        # than the requested page size
         if length < limit:
             break
 
         current_page += limit
 
+        # Give JPL's API time between consecutive requests
+        time.sleep(REQUEST_DELAY_SECONDS)
+
     return sign, fields, result_final
+

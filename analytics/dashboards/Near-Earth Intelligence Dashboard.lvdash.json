@@ -1,0 +1,81 @@
+{
+  "datasets": [
+    {
+      "name": "c55e9442",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "\n",
+        "SELECT\n",
+        "    TO_DATE(\n",
+        "        SUBSTRING(close_approach_datetime_tdb, 1, 11),\n",
+        "        'yyyy-MMM-dd'\n",
+        "    ) AS approach_date,\n",
+        "\n",
+        "    COUNT(*) AS close_approach_count\n",
+        "\n",
+        "FROM workspace.gold.close_approach_intelligence\n",
+        "\n",
+        "GROUP BY 1\n",
+        "ORDER BY 1;\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "e210a0d0",
+      "displayName": "Untitled Page",
+      "layout": [
+        {
+          "widget": {
+            "name": "872155ea",
+            "queries": [
+              {
+                "name": "371f9a67ad3f4ee595e70621496f42dc",
+                "query": {
+                  "datasetName": "c55e9442",
+                  "fields": [
+                    {
+                      "name": "approach_date",
+                      "expression": "`approach_date`"
+                    },
+                    {
+                      "name": "column_282d107527",
+                      "expression": "SUM(`close_approach_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 0,
+              "viz_spec": {
+                "display_name": "Visualization 1",
+                "viz_type": "CHART",
+                "serialized_options": "{\"isAggregationOn\":true,\"series\":{\"error_y\":{\"type\":\"data\",\"visible\":true},\"stacking\":null},\"coefficient\":1,\"yAxis\":[{\"title\":{\"text\":\"close_approach_count\"},\"type\":\"-\"},{\"opposite\":true,\"type\":\"-\"}],\"columnConfigurationMap\":{\"x\":{\"column\":\"approach_date\",\"id\":\"column_282d107526\"},\"y\":[{\"column\":\"close_approach_count\",\"id\":\"column_282d107527\",\"transform\":\"SUM\"}]},\"alignYAxesAtZero\":true,\"direction\":{\"type\":\"counterclockwise\"},\"swappedAxes\":false,\"percentFormat\":\"0[.]00%\",\"textFormat\":\"\",\"legend\":{\"traceorder\":\"normal\"},\"globalSeriesType\":\"line\",\"version\":2,\"sizemode\":\"diameter\",\"seriesOptions\":{\"column_282d107527\":{\"color\":\"#FF3621\",\"name\":\"close_approach_count\",\"yAxis\":0}},\"error_y\":{\"type\":\"data\",\"visible\":true},\"sortX\":true,\"showDataLabels\":false,\"missingValuesAsZero\":true,\"useAggregationsUi\":true,\"numberFormat\":\"0,0.[00000]\",\"dateTimeFormat\":\"DD/MM/YYYY HH:mm\",\"sortY\":true,\"valuesOptions\":{},\"xAxis\":{\"labels\":{\"enabled\":true},\"title\":{\"text\":\"approach_date\"},\"type\":\"-\"}}",
+                "query_name": "371f9a67ad3f4ee595e70621496f42dc"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

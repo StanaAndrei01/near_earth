@@ -1,0 +1,49 @@
+resources:
+  jobs:
+    near_earth_full_pipeline:
+      name: near-earth-full-pipeline
+      trigger:
+        pause_status: UNPAUSED
+        periodic:
+          interval: 10
+          unit: DAYS
+      tasks:
+        - task_key: 01_cad_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/ingestion/01_cad_ingestion
+            source: WORKSPACE
+        - task_key: 01_cad_silver
+          depends_on:
+            - task_key: 01_cad_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/transformations/01_cad_silver
+            source: WORKSPACE
+        - task_key: 02_cad_gold
+          depends_on:
+            - task_key: 01_cad_silver
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/transformations/02_cad_gold
+            source: WORKSPACE
+        - task_key: 02_sbdb_query_ingestion
+          depends_on:
+            - task_key: 01_cad_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/ingestion/02_sbdb_query_ingestion
+            source: WORKSPACE
+        - task_key: 03_sbdb_query_silver
+          depends_on:
+            - task_key: 02_sbdb_query_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/transformations/03_sbdb_query_silver
+            source: WORKSPACE
+        - task_key: 04_cad_sbdb_gold
+          depends_on:
+            - task_key: 03_sbdb_query_silver
+            - task_key: 01_cad_silver
+          notebook_task:
+            notebook_path: /Workspace/Users/stanaandrei21@gmail.com/near_earth/notebooks/transformations/04_cad_sbdb_gold
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/stanaandrei21@gmail.com
